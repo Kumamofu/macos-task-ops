@@ -43,3 +43,7 @@ Keep one TSV per week, feed it to `add_reminders.sh`, and get a morning ping on 
 
 - `--due` and `--alarm` are separate fields; the phone notification fires at `--alarm` time
 - "Trusted" calendar names are personal — list only calendars that hold your real commitments in `TRUSTED_CALENDARS`, never your subscription feeds
+
+---
+
+<sub>*This repository is human-directed, but the README, code comments and some commit messages may well have been drafted by the resident AI assistant. Any remaining typos are authentically human.* 🤖</sub>
