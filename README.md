@@ -1,30 +1,31 @@
 # macos-task-ops
 
-A tiny toolkit for running macOS Reminders / Calendar from scripts. Built for weekly task-review workflows with AI agents (e.g. Hermes Agent), but perfectly usable by hand.
+Scripts for managing macOS Reminders and Calendar from the command line.
 
 ## Scripts
 
 | Script | Purpose |
 |---|---|
-| `scripts/calendar_next_week.sh [days] [calendar names]` | List upcoming Calendar.app events for the next N days. Shows **only the "trusted" calendars from your config**, filtering out subscription-feed noise |
-| `scripts/add_reminders.sh <tasks.tsv>` | Bulk-create Apple Reminders from a TSV (list, title, due, alarm). Notifications reach your iPhone via iCloud |
+| `scripts/calendar_next_week.sh [days] [calendar names]` | List upcoming Calendar.app events, restricted to the trusted calendars set in config |
+| `scripts/add_reminders.sh <tasks.tsv>` | Bulk-create Apple Reminders from a TSV (list, title, due, alarm) |
 
 ## Setup
 
 ```bash
 brew install steipete/tap/remindctl
-remindctl authorize          # grant Full access to Reminders
-cp config.sh.example config.sh   # set your own calendar / list names
-# (alternative location: ~/.config/macos-task-ops/config.sh)
-# allow Calendar access in System Settings > Privacy & Security > Calendar
+remindctl authorize
+cp config.sh.example config.sh   # set your calendar and list names
 ```
+
+Allow Calendar access in System Settings > Privacy & Security > Calendar.
 
 Config lookup order: `$TASK_OPS_CONFIG` > `~/.config/macos-task-ops/config.sh` > `<repo>/config.sh`
 
-## TSV format (add_reminders.sh)
+## TSV format
+
+Four columns: `list, title, due, alarm`. The list and alarm columns may be empty; config defaults apply. An empty alarm defaults to `ALARM_TIME_DEFAULT` (07:00) on the due date.
 
 ```tsv
-# tasks.tsv — list and alarm columns may be empty (config defaults apply)
 ,task A,2026-11-28 20:00,
 Tasks,task B,2026-11-29 22:00,2026-11-29 07:00
 ```
@@ -33,17 +34,9 @@ Tasks,task B,2026-11-29 22:00,2026-11-29 07:00
 ./scripts/add_reminders.sh tasks.tsv
 ```
 
-An empty alarm column falls back to `ALARM_TIME_DEFAULT` (07:00) on the due date — a one-less-column way to get daily morning reminders.
+## Notes
 
-## Suggested workflow
+- Phone notifications fire at `--alarm` time, not `--due`.
+- `TRUSTED_CALENDARS` should list only calendars holding your real commitments.
 
-Keep one TSV per week, feed it to `add_reminders.sh`, and get a morning ping on your phone for every task. Works especially well when an AI agent drafts the TSV after reading the free slots in your Calendar.
-
-## Gotchas
-
-- `--due` and `--alarm` are separate fields; the phone notification fires at `--alarm` time
-- "Trusted" calendar names are personal — list only calendars that hold your real commitments in `TRUSTED_CALENDARS`, never your subscription feeds
-
----
-
-<sub>*This repository is human-directed, but the README, code comments and some commit messages may well have been drafted by the resident AI assistant. Any remaining typos are authentically human.* 🤖</sub>
+<sub>*Some of this documentation was written by an AI assistant.*</sub>
