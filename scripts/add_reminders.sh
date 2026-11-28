@@ -1,21 +1,21 @@
 #!/bin/bash
-# add_reminders.sh — TSV/CSVファイルからAppleリマインダーを一括登録する。
+# add_reminders.sh — bulk-create Apple Reminders from a CSV/TSV file.
 #
-# 各行のフォーマット (タブ or カンマ区切り, 4列。1-3列目は必須、4列目は空けて可):
-#   リスト名, タイトル, 期限(due), アラーム時刻(alarm)
-# - リスト名が空 -> config の REMINDER_LIST_DEFAULT
-# - アラームが空 -> 期限日の ALARM_TIME_DEFAULT
-# 日付は "YYYY-MM-DD HH:mm" / "today" / "tomorrow" 等 remindctl 記法。
+# Row format (tab- or comma-separated, 4 columns; cols 1-3 required, 4th optional):
+#   list, title, due, alarm
+# - empty list  -> REMINDER_LIST_DEFAULT from config
+# - empty alarm -> ALARM_TIME_DEFAULT on the due date
+# Dates accept remindctl notation: "YYYY-MM-DD HH:mm", "today", "tomorrow", ...
 #
-# 使い方:
+# Usage:
 #   ./scripts/add_reminders.sh tasks.tsv
-#   ./scripts/add_reminders.sh -            # stdinから
+#   ./scripts/add_reminders.sh -            # read from stdin
 #
-# 例 (tasks.tsv):
-#   ,タスクA,2026-11-28 20:00,
-#   Tasks,タスクB,2026-11-29 22:00,2026-11-29 07:00
+# Example (tasks.tsv):
+#   ,task A,2026-11-28 20:00,
+#   Tasks,task B,2026-11-29 22:00,2026-11-29 07:00
 #
-# 依存: brew install steipete/tap/remindctl (Full access 許可済みであること)
+# Requires: brew install steipete/tap/remindctl (with Full access granted)
 
 set -euo pipefail
 . "$(dirname "$0")/_config.sh"

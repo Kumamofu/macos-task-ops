@@ -1,15 +1,15 @@
 #!/bin/bash
-# calendar_next_week.sh — macOS Calendar.app の予定を今後N日分だけ一覧化する。
+# calendar_next_week.sh — list Calendar.app events for the next N days.
 #
-# 予定として信頼するカレンダー名は config で管理する (config.sh.example 参照)。
-# 未使用カレンダーや購読フィードのノイズを既定で除外するのが目的。
+# Trusted calendar names come from config (see config.sh.example).
+# The point is to filter out unused calendars and subscription-feed noise.
 #
-# 使い方:
-#   ./calendar_next_week.sh                  # configの既定日数・既定カレンダー
-#   ./calendar_next_week.sh 14               # 今後14日分
-#   ./calendar_next_week.sh 7 "A,B"          # カレンダー名を一時上書き (カンマ区切り)
+# Usage:
+#   ./calendar_next_week.sh                  # config defaults (days + calendars)
+#   ./calendar_next_week.sh 14               # next 14 days
+#   ./calendar_next_week.sh 7 "A,B"          # override calendar names (comma-separated)
 #
-# 依存: macOS, Calendar.app, osascript (初回にカレンダー権限の許可が必要)
+# Requires: macOS, Calendar.app, osascript (grant Calendar permission on first run)
 
 set -euo pipefail
 . "$(dirname "$0")/_config.sh"
@@ -35,7 +35,7 @@ on run argv
 			end try
 		end repeat
 	end tell
-	if outText is "" then return "（予定なし）"
+	if outText is "" then return "(no events)"
 	return outText
 end run
 APPLESCRIPT

@@ -1,19 +1,19 @@
 # macos-task-ops configuration
-# 実設定は git に絶対に入れないこと (config.sh は .gitignore 済み)。
-# 置き場所どちらでも可:
-#   1. ~/.config/macos-task-ops/config.sh   (推奨・全プロジェクト共通)
-#   2. <repo>/config.sh                      (このリポジトリ専用)
-# 探索順: 環境変数 TASK_OPS_CONFIG > ~/.config/macos-task-ops/config.sh > <repo>/config.sh
+# NEVER commit your real config.sh (already gitignored).
+# Put it in either place:
+#   1. ~/.config/macos-task-ops/config.sh   (recommended, shared across projects)
+#   2. <repo>/config.sh                      (this repo only)
+# Lookup order: $TASK_OPS_CONFIG > ~/.config/macos-task-ops/config.sh > <repo>/config.sh
 
-# calendar_next_week.sh: 予定として信頼するカレンダー名 (カンマ区切り)
-# 自分の予定が入っているカレンダーだけ列挙し、購読フィード系は含めない
+# calendar_next_week.sh: calendars treated as real commitments (comma-separated).
+# List only calendars holding your actual plans — exclude subscription feeds.
 TRUSTED_CALENDARS="Personal,Work"
 
-# calendar_next_week.sh: 日数引数省略時の既定値
+# calendar_next_week.sh: default window when no [days] argument is given
 CALENDAR_DAYS_DEFAULT=7
 
-# add_reminders.sh: TSVのリスト名が空だった場合の既定リマインダーリスト
+# add_reminders.sh: default Reminders list when the TSV list column is empty
 REMINDER_LIST_DEFAULT="Tasks"
 
-# add_reminders.sh: アラーム列が空だった場合の既定の通知時刻 (HH:mm)
+# add_reminders.sh: default notification time (HH:mm) when the alarm column is empty
 ALARM_TIME_DEFAULT="07:00"
