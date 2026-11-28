@@ -8,6 +8,7 @@ Scripts for managing macOS Reminders and Calendar from the command line.
 |---|---|
 | `scripts/calendar_next_week.sh [days] [calendar names]` | List upcoming Calendar.app events, restricted to the trusted calendars set in config |
 | `scripts/add_reminders.sh <tasks.tsv>` | Bulk-create Apple Reminders from a TSV (list, title, due, alarm) |
+| `scripts/discord_bot.sh {on\|off\|status}` | Toggle the gateway's Discord connection; when off, the bot logs out and shows offline in Discord |
 
 ## Setup
 
