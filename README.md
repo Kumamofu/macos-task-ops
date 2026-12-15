@@ -40,3 +40,14 @@ Tasks,task B,2026-11-29 22:00,2026-11-29 07:00
 - `TRUSTED_CALENDARS` should list only calendars holding your real commitments.
 
 <sub>*Some of this documentation was written by an AI assistant.*</sub>
+
+## capture_gui.py — one-line Reminders capture (GUI)
+
+Double-click `capture.app` (installed to ~/Applications). Type → pick list →
+Enter. Dateless captures to interest lists per the task-ops rule; ⏰ 今夜 adds an
+absolute JST alarm (`remindctl add -a "YYYY-MM-DD HH:MM"`). Enter=add, Esc=quit,
+Cmd+1..5 switches the first five lists. Build: `pyinstaller --windowed --name
+capture scripts/capture_gui.py`.
+
+Pitfall: `remindctl delete` takes ID prefixes, not list indexes (`-l` is not
+accepted); get IDs via `remindctl list <List> --json`.
